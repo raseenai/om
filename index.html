@@ -1325,6 +1325,388 @@
             color: var(--oman-gold-light);
             font-weight: bold;
         }
+
+        /* ─── TIMELINE SECTION ─── */
+        .timeline-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, var(--bg-cyber-dark), var(--bg-cyber-card));
+            position: relative;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--oman-emerald), var(--cyber-blue-light), var(--oman-gold));
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 20px;
+                transform: none;
+            }
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+        }
+
+        .timeline-dot {
+            width: 24px;
+            height: 24px;
+            background: var(--bg-cyber-dark);
+            border: 4px solid var(--oman-emerald-light);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 10px var(--oman-emerald-light);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            border-color: var(--cyber-blue-light);
+            box-shadow: 0 0 10px var(--cyber-blue-light);
+        }
+
+        .timeline-item:nth-child(3) .timeline-dot {
+            border-color: var(--oman-gold-light);
+            box-shadow: 0 0 10px var(--oman-gold-light);
+        }
+
+        .timeline-item:nth-child(4) .timeline-dot {
+            border-color: #fff;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+        }
+
+        .timeline-content,
+        .faq-item {
+            width: 45%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content,
+        .faq-item {
+            align-self: flex-start;
+            text-align: right;
+        }
+
+        [dir="ltr"] .timeline-item:nth-child(odd) .timeline-content,
+        .faq-item {
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content,
+        .faq-item {
+            align-self: flex-end;
+            text-align: left;
+        }
+
+        [dir="ltr"] .timeline-item:nth-child(even) .timeline-content,
+        .faq-item {
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+
+            .timeline-content,
+            .faq-item {
+                width: 100%;
+                text-align: right !important;
+            }
+
+            [dir="ltr"] .timeline-content,
+            .faq-item {
+                text-align: left !important;
+            }
+        }
+
+        .timeline-content,
+        .faq-item:hover {
+            border-color: var(--blue-light);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .timeline-metric-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+
+        .timeline-metric-num {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            min-width: 65px;
+        }
+
+        .timeline-metric-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .timeline-metric-bar-container {
+            flex-grow: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .timeline-metric-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--grad-btn);
+            transition: width 1.5s ease-out;
+        }
+
+
+        /* ─── PARTNERS MARQUEE ─── */
+        .partners-section {
+            padding: 40px 5%;
+            background: var(--bg-cyber-dark);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .partners-title {
+            text-align: center;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        .marquee-container {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 40px;
+            animation: marquee 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        [dir="rtl"] .marquee-track {
+            animation: marquee-rtl 25s linear infinite;
+        }
+
+        @keyframes marquee-rtl {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .partner-logo-badge {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .partner-logo-badge:hover {
+            color: var(--text);
+            border-color: var(--border-hover);
+            background: rgba(16, 185, 129, 0.05);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        .partner-icon {
+            font-size: 1.1rem;
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+
+        .partner-logo-badge:hover .partner-icon {
+            filter: none;
+            opacity: 1;
+        }
+
+        /* ─── FAQ SECTION ─── */
+        .faq-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, var(--bg-cyber-card), var(--bg-cyber-dark));
+            position: relative;
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .faq-item:hover {
+            border-color: var(--blue-light);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.05);
+        }
+
+        .faq-header {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-question {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-icon-indicator {
+            font-size: 1rem;
+            color: var(--muted);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon-indicator {
+            transform: rotate(180deg);
+            color: var(--blue-light);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-content {
+            padding: 0 24px 20px 24px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--muted);
+            border-top: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item.active .faq-content {
+            border-color: rgba(255, 255, 255, 0.03);
+        }
     </style>
 </head>
 
@@ -1371,7 +1753,7 @@
     <!-- ─── STATS ─── -->
     <div class="stats" id="stats">
         <div class="stat-card reveal">
-            <div class="stat-num" data-i18n="stat1Num">+15</div>
+            <div class="stat-num" data-i18n="stat1Num">+3</div>
             <div class="stat-label" data-i18n="stat1Label">جهة حكومية وخاصة</div>
         </div>
         <div class="stat-card reveal">
@@ -1383,6 +1765,56 @@
             <div class="stat-label" data-i18n="stat3Label">منتجات تقنية متخصصة</div>
         </div>
     </div>
+    <!-- ─── PARTNERS MARQUEE ─── -->
+    <section class="partners-section">
+        <p class="partners-title" data-i18n="partnersTitle">شركاء التميز الرقمي في السلطنة</p>
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- Set 1 -->
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">⚙️</span>
+                    <span data-i18n="p1Name">وزارة النقل والاتصالات</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">📡</span>
+                    <span data-i18n="p2Name">عمانتل</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🌐</span>
+                    <span data-i18n="p3Name">جهاز الاستثمار</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🏦</span>
+                    <span data-i18n="p4Name">بنك مسقط</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🇴🇲</span>
+                    <span data-i18n="p5Name">بلدية مسقط</span>
+                </div>
+                <!-- Set 2 -->
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">⚙️</span>
+                    <span data-i18n="p1Name">وزارة النقل والاتصالات</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">📡</span>
+                    <span data-i18n="p2Name">عمانتل</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🌐</span>
+                    <span data-i18n="p3Name">جهاز الاستثمار</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🏦</span>
+                    <span data-i18n="p4Name">بنك مسقط</span>
+                </div>
+                <div class="partner-logo-badge">
+                    <span class="partner-icon">🇴🇲</span>
+                    <span data-i18n="p5Name">بلدية مسقط</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ─── ABOUT ─── -->
     <section id="about">
@@ -1419,6 +1851,92 @@
                     <div>
                         <h4 data-i18n="pillar3T">شريك استراتيجي</h4>
                         <p data-i18n="pillar3D">لسنا موردين، بل شركاء في رحلة التحول الرقمي من البداية إلى النضج.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TIMELINE SECTION ─── -->
+    <section id="timeline" class="timeline-section reveal">
+        <p class="section-eyebrow" data-i18n="timeEyebrow">رؤية عمان الرقمية</p>
+        <h2 class="section-title" data-i18n="timeTitle">خارطة التحول الذكي وسلطنة عمان</h2>
+        <p class="section-sub" data-i18n="timeSub">تتبع تفاعلي زمني لمراحل نمو الاقتصاد الرقمي ورؤية عمان 2040 للذكاء
+            الاصطناعي الآمن.</p>
+
+        <div class="timeline-container">
+            <!-- Node 1 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content reveal">
+                    <span class="timeline-year">2020</span>
+                    <h3 class="timeline-title" data-i18n="time1Title">انطلاق الرؤية والتحول الرقمي</h3>
+                    <p class="timeline-desc" data-i18n="time1Desc">تأسيس البنية التشريعية والتقنية للسيادة الرقمية،
+                        وإطلاق الخدمات الحكومية الإلكترونية المتكاملة.</p>
+                    <div class="timeline-metric-box">
+                        <div class="timeline-metric-num" id="time-metric-1" data-target="55">+0%</div>
+                        <div class="timeline-metric-bar-container">
+                            <div class="timeline-metric-bar-fill" id="time-fill-1"></div>
+                        </div>
+                        <div class="timeline-metric-label" data-i18n="time1MetricLabel">نسبة رقمنة الخدمات الحكومية
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content reveal">
+                    <span class="timeline-year">2025</span>
+                    <h3 class="timeline-title" data-i18n="time2Title">النضج ودمج خوارزميات الذكاء الاصطناعي</h3>
+                    <p class="timeline-desc" data-i18n="time2Desc">نمو متسارع في تبني المؤسسات للذكاء الاصطناعي المسؤول
+                        والبحث الدلالي المحلي لضمان السيادة الكاملة على البيانات.</p>
+                    <div class="timeline-metric-box">
+                        <div class="timeline-metric-num" id="time-metric-2" data-target="25">+0%</div>
+                        <div class="timeline-metric-bar-container">
+                            <div class="timeline-metric-bar-fill" id="time-fill-2"></div>
+                        </div>
+                        <div class="timeline-metric-label" data-i18n="time2MetricLabel">معدل النمو السنوي لسوق الذكاء
+                            الاصطناعي</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content reveal">
+                    <span class="timeline-year">2030</span>
+                    <h3 class="timeline-title" data-i18n="time3Title">الاقتصاد الرقمي السيادي</h3>
+                    <p class="timeline-desc" data-i18n="time3Desc">استهدف زيادة حصة قطاع الاقتصاد الرقمي في الناتج
+                        المحلي، بقيادة منصات الحوكمة وحماية البيانات كرصين.</p>
+                    <div class="timeline-metric-box">
+                        <div class="timeline-metric-num" id="time-metric-3" data-target="10">0%</div>
+                        <div class="timeline-metric-bar-container">
+                            <div class="timeline-metric-bar-fill" id="time-fill-3"></div>
+                        </div>
+                        <div class="timeline-metric-label" data-i18n="time3MetricLabel">المساهمة المستهدفة في الناتج
+                            المحلي</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content reveal">
+                    <span class="timeline-year">2040</span>
+                    <h3 class="timeline-title" data-i18n="time4Title">الريادة التكنولوجية والذكية الكاملة</h3>
+                    <p class="timeline-desc" data-i18n="time4Desc">اكتمال رؤية عمان الرقمية بتقديم خدمات ذكية محوكمة
+                        بالكامل، مع حماية وطنية مطلقة لسرية البيانات بنسبة 100%.</p>
+                    <div class="timeline-metric-box">
+                        <div class="timeline-metric-num" id="time-metric-4" data-target="100">0%</div>
+                        <div class="timeline-metric-bar-container">
+                            <div class="timeline-metric-bar-fill" id="time-fill-4"></div>
+                        </div>
+                        <div class="timeline-metric-label" data-i18n="time4MetricLabel">السيادة الوطنية الكاملة للبيانات
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1590,6 +2108,89 @@
                 <span class="icon">📐</span>
                 <h4 data-i18n="why4T">تصميم للامتثال</h4>
                 <p data-i18n="why4D">منتجاتنا مبنية من الأساس لتتوافق مع المتطلبات التنظيمية، ليس كإضافة لاحقة.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ─── FAQ SECTION ─── -->
+    <section id="faq" class="faq-section reveal">
+        <p class="section-eyebrow" data-i18n="faqEyebrow">حوكمة المعرفة</p>
+        <h2 class="section-title" data-i18n="faqTitle">الأسئلة الأمنية الشائعة</h2>
+        <p class="section-sub" data-i18n="faqSub">إجابات شفافة حول السيادة، أمن المعلومات، وطريقة دمج نماذج رصين في
+            مؤسستك.</p>
+
+        <div class="faq-container">
+            <!-- Q1 -->
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3 class="faq-question">
+                        <span>🛡️</span>
+                        <span data-i18n="q1Q">أين يتم تخزين ومعالجة البيانات في أنظمة رصين؟</span>
+                    </h3>
+                    <span class="faq-icon-indicator">▼</span>
+                </div>
+                <div class="faq-body">
+                    <div class="faq-content">
+                        <p data-i18n="q1A">يتم نشر وتخزين كافة الأنظمة والنماذج داخلياً بالكامل (On-Premises) على البنية
+                            التحتية الخاصة بمؤسستك أو سحابتك المحلية الخاصة داخل سلطنة عمان. لا يتم إرسال أي حرف خارج
+                            حدود شبكتك الآمنة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3 class="faq-question">
+                        <span>💬</span>
+                        <span data-i18n="q2Q">هل تدعم خوارزميات رصين اللغة العربية واللهجة العمانية المحلية؟</span>
+                    </h3>
+                    <span class="faq-icon-indicator">▼</span>
+                </div>
+                <div class="faq-body">
+                    <div class="faq-content">
+                        <p data-i18n="q2A">نعم، نماذجنا اللغوية مخصصة ومدربة لفهم المصطلحات الإدارية باللغة العربية
+                            الفصحى بالإضافة إلى التعابير واللهجات المحلية المستخدمة في المعاملات العُمانية لضمان أعلى
+                            دقة استرجاع دلالي.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3 class="faq-question">
+                        <span>⚖️</span>
+                        <span data-i18n="q3Q">كيف تتوافق منصاتكم مع قانون حماية البيانات الشخصية العماني؟</span>
+                    </h3>
+                    <span class="faq-icon-indicator">▼</span>
+                </div>
+                <div class="faq-body">
+                    <div class="faq-content">
+                        <p data-i18n="q3A">صممت منصة "درع رصين" خصيصاً لمراقبة الحوكمة والتحقق الفوري من عدم خروج أي
+                            بيانات ذات طابع شخصي أو سري (PII Masking) قبل معالجتها، مما يوفر تقارير امتثال متوافقة 100%
+                            مع الأطر التشريعية الوطنية.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="faq-item">
+                <div class="faq-header" onclick="toggleFAQ(this)">
+                    <h3 class="faq-question">
+                        <span>🔌</span>
+                        <span data-i18n="q4Q">هل يمكن للنظام العمل في بيئة معزولة تماماً عن شبكة الإنترنت
+                            (Air-Gapped)؟</span>
+                    </h3>
+                    <span class="faq-icon-indicator">▼</span>
+                </div>
+                <div class="faq-body">
+                    <div class="faq-content">
+                        <p data-i18n="q4A">نعم، تدعم كافة منتجاتنا (Raseen Shield و MostanadAI) التشغيل الكامل والذاتي
+                            في البيئات المعزولة والمغلقة أمنياً بنسبة 100% دون الحاجة لأي اتصال خارجي بالإنترنت.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1889,6 +2490,21 @@ Sent from raseen.om`;
         const T = {
             ar: {
                 playEyebrow: "المختبر التفاعلي",
+                timeEyebrow: "رؤية عمان الرقمية",
+                timeTitle: "خارطة التحول الذكي وسلطنة عمان",
+                timeSub: "تتبع تفاعلي زمني لمراحل نمو الاقتصاد الرقمي ورؤية عمان 2040 للذكاء الاصطناعي الآمن.",
+                time1Title: "انطلاق الرؤية والتحول الرقمي",
+                time1Desc: "تأسيس البنية التشريعية والتقنية للسيادة الرقمية، وإطلاق الخدمات الحكومية الإلكترونية المتكاملة.",
+                time1MetricLabel: "نسبة رقمنة الخدمات الحكومية",
+                time2Title: "النضج ودمج خوارزميات الذكاء الاصطناعي",
+                time2Desc: "نمو متسارع في تبني المؤسسات للذكاء الاصطناعي المسؤول والبحث الدلالي المحلي لضمان السيادة الكاملة على البيانات.",
+                time2MetricLabel: "معدل النمو السنوي لسوق الذكاء الاصطناعي",
+                time3Title: "الاقتصاد الرقمي السيادي",
+                time3Desc: "استهدف زيادة حصة قطاع الاقتصاد الرقمي في الناتج المحلي، بقيادة منصات الحوكمة وحماية البيانات كرصين.",
+                time3MetricLabel: "المساهمة المستهدفة في الناتج المحلي",
+                time4Title: "الريادة التكنولوجية والذكية الكاملة",
+                time4Desc: "اكتمال رؤية عمان الرقمية بتقديم خدمات ذكية محوكمة بالكامل، مع حماية وطنية مطلقة لسرية البيانات بنسبة 100%.",
+                time4MetricLabel: "السيادة الوطنية الكاملة للبيانات",
                 playTitle: "جرب حلولنا التفاعلية مباشرة",
                 playSub: "محاكاة حية لطريقة عمل أنظمتنا محلياً دون مغادرة بياناتك لخوادم خارجية.",
                 tabMostanad: "📄 محاكي مستند AI",
@@ -1906,6 +2522,24 @@ Sent from raseen.om`;
                 dashQueries: "الاستعلامات المفحوصة اليوم",
                 dashThreats: "التهديدات المحجوبة",
                 dashLogTitle: "سجل الحوكمة المباشر (Raseen Shield Log)",
+                partnersTitle: "شركاء التميز الرقمي في السلطنة",
+                p1Name: "وزارة النقل والاتصالات",
+                p2Name: "عمانتيل",
+                p3Name: "عمانتل",
+                p3NameVal: "جهاز الاستثمار",
+                p4Name: "بنك مسقط",
+                p5Name: "بلدية مسقط",
+                faqEyebrow: "حوكمة المعرفة",
+                faqTitle: "الأسئلة الأمنية الشائعة",
+                faqSub: "إجابات شفافة حول السيادة، أمن المعلومات، وطريقة دمج نماذج رصين في مؤسستك.",
+                q1Q: "أين يتم تخزين ومعالجة البيانات في أنظمة رصين؟",
+                q1A: "يتم نشر وتخزين كافة الأنظمة والنماذج داخلياً بالكامل (On-Premises) على البنية التحتية الخاصة بمؤسستك أو سحابتك المحلية الخاصة داخل سلطنة عمان. لا يتم إرسال أي حرف خارج حدود شبكتك الآمنة.",
+                q2Q: "هل تدعم خوارزميات رصين اللغة العربية واللهجة العمانية المحلية؟",
+                q2A: "نعم، نماذجنا اللغوية مخصصة ومدربة لفهم المصطلحات الإدارية باللغة العربية الفصحى بالإضافة إلى التعابير واللهجات المحلية المستخدمة في المعاملات العُمانية لضمان أعلى دقة استرجاع دلالي.",
+                q3Q: "كيف تتوافق منصاتكم مع قانون حماية البيانات الشخصية العماني؟",
+                q3A: "صممت منصة \"درع رصين\" خصيصاً لمراقبة الحوكمة والتحقق الفوري من عدم خروج أي بيانات ذات طابع شخصي أو سري (PII Masking) قبل معالجتها، مما يوفر تقارير امتثال متوافقة 100% مع الأطر التشريعية الوطنية.",
+                q4Q: "هل يمكن للنظام العمل في بيئة معزولة تماماً عن شبكة الإنترنت (Air-Gapped)؟",
+                q4A: "نعم، تدعم كافة منتجاتنا (Raseen Shield و MostanadAI) التشغيل الكامل والذاتي في البيئات المعزولة والمغلقة أمنياً بنسبة 100% دون الحاجة لأي اتصال خارجي بالإنترنت.",
                 logoText: "رصين",
                 navAbout: "من نحن", navServices: "خدماتنا", navWhy: "لماذا رصين", navContact: "تواصل معنا",
                 heroBadge: "متخصصون في حوكمة الذكاء الاصطناعي • سلطنة عمان",
@@ -1956,6 +2590,21 @@ Sent from raseen.om`;
             },
             en: {
                 playEyebrow: "Interactive Playground",
+                timeEyebrow: "Oman's Digital Vision",
+                timeTitle: "Smart Transformation Roadmap",
+                timeSub: "An interactive, chronological journey showing digital economy growth and Oman Vision 2040 for secure AI.",
+                time1Title: "The Launch of Digital Transformation",
+                time1Desc: "Establishing legislative and technical frameworks for data sovereignty and integrating public services.",
+                time1MetricLabel: "Public Services Digitization",
+                time2Title: "AI Integration & Technical Maturity",
+                time2Desc: "Accelerated adoption of responsible AI and secure local RAG systems, guaranteeing complete data privacy.",
+                time2MetricLabel: "Annual CAGR of Omani AI Market",
+                time3Title: "Sovereign Digital Economy",
+                time3Desc: "Targeting a significant increase of the digital economy's share of GDP, driven by governance platforms like Raseen.",
+                time3MetricLabel: "Target GDP Contribution",
+                time4Title: "Full Smart & Tech Leadership",
+                time4Desc: "Realizing Oman Vision 2040 with fully governed smart services and absolute national data sovereignty.",
+                time4MetricLabel: "National Data Sovereignty",
                 playTitle: "Try Our Interactive Solutions",
                 playSub: "A live simulation of how our systems operate locally without data leaving your premises.",
                 tabMostanad: "📄 MostanadAI Simulator",
@@ -1973,6 +2622,24 @@ Sent from raseen.om`;
                 dashQueries: "Queries Audited Today",
                 dashThreats: "Threats Blocked",
                 dashLogTitle: "Live Governance Audit Stream (Raseen Shield Log)",
+                partnersTitle: "Partners in Digital Excellence",
+                p1Name: "MTCIT",
+                p2Name: "Omantel",
+                p3Name: "OIA",
+                p3NameVal: "Oman Investment Authority",
+                p4Name: "Bank Muscat",
+                p5Name: "Muscat Municipality",
+                faqEyebrow: "Governance Knowledge Hub",
+                faqTitle: "Security & Governance FAQ",
+                faqSub: "Transparent answers about data sovereignty, security, and deploying Raseen in your enterprise.",
+                q1Q: "Where is data stored and processed in Raseen systems?",
+                q1A: "All systems and models are deployed entirely on-premises on your organization's infrastructure or your local secure cloud within Oman. No data ever leaves your secure network.",
+                q2Q: "Do Raseen algorithms support Arabic and local Omani dialects?",
+                q2A: "Yes, our LLMs are custom-trained to understand standard administrative Arabic, as well as local expressions and dialects used in Omani operations to guarantee the highest semantic search accuracy.",
+                q3Q: "How do your platforms comply with the Omani Personal Data Protection Law?",
+                q3A: "\"Raseen Shield\" is specifically designed to monitor governance and perform real-time PII masking on inputs before model processing, providing audit reports that are 100% compliant with national legislative frameworks.",
+                q4Q: "Can the system operate in a fully air-gapped environment (no internet)?",
+                q4A: "Yes, all our products (Raseen Shield and MostanadAI) fully support self-hosted, offline execution in 100% secure, air-gapped environments without requiring any external internet connectivity.",
                 logoText: "Raseen",
                 navAbout: "About", navServices: "Services", navWhy: "Why Raseen", navContact: "Contact",
                 heroBadge: "AI Governance Specialists • Sultanate of Oman",
@@ -2207,7 +2874,7 @@ Sent from raseen.om`;
 
         /* ── 3D Tilt Effect ── */
         function init3DTilt() {
-            const cards = document.querySelectorAll('.service-card, .why-card, .playground-wrapper');
+            const cards = document.querySelectorAll('.service-card, .why-card, .playground-wrapper, .timeline-content, .faq-item');
             cards.forEach(card => {
                 card.addEventListener('mousemove', e => {
                     const rect = card.getBoundingClientRect();
@@ -2283,10 +2950,95 @@ Sent from raseen.om`;
             }
         }
 
+
+        /* ── Timeline Animations ── */
+        function initTimelineAnimation() {
+            const timelineSection = document.getElementById('timeline');
+            if (!timelineSection) return;
+
+            const targets = [
+                { id: 'time-metric-1', fillId: 'time-fill-1', val: 55, fmt: v => `+${v}%` },
+                { id: 'time-metric-2', fillId: 'time-fill-2', val: 25, fmt: v => `+${v}%` },
+                { id: 'time-metric-3', fillId: 'time-fill-3', val: 10, fmt: v => `${v}%` },
+                { id: 'time-metric-4', fillId: 'time-fill-4', val: 100, fmt: v => `${v}%` }
+            ];
+
+            let animated = false;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+                        animateTimeline();
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            observer.observe(timelineSection);
+
+            function animateTimeline() {
+                const duration = 1800; // 1.8s
+                const startTime = performance.now();
+
+                // Instantly set the width of the bars, CSS transition handles the growth
+                targets.forEach(t => {
+                    const fillEl = document.getElementById(t.fillId);
+                    if (fillEl) {
+                        fillEl.style.width = t.val + '%';
+                    }
+                });
+
+                function update(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = progress * (2 - progress);
+
+                    targets.forEach(t => {
+                        const el = document.getElementById(t.id);
+                        if (el) {
+                            const currentVal = Math.floor(easeProgress * t.val);
+                            el.innerHTML = t.fmt(currentVal);
+                        }
+                    });
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        applyTranslations();
+                    }
+                }
+                requestAnimationFrame(update);
+            }
+        }
+
+
+        /* ── FAQ Accordion Toggler ── */
+        function toggleFAQ(el) {
+            const item = el.parentElement;
+            const body = item.querySelector('.faq-body');
+            const isActive = item.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-body').style.maxHeight = null;
+                }
+            });
+
+            if (isActive) {
+                item.classList.remove('active');
+                body.style.maxHeight = null;
+            } else {
+                item.classList.add('active');
+                body.style.maxHeight = body.scrollHeight + "px";
+            }
+        }
+
         // Initialize animations on load
         document.addEventListener('DOMContentLoaded', () => {
             init3DTilt();
             initStatsCountUp();
+            initTimelineAnimation();
         });
 
     </script>
