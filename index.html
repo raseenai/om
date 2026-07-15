@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رصين | Raseen — حلول الذكاء الاصطناعي الآمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Omani Technical Design System Tokens */
+            --bg-cyber-dark: #030712;
+            --bg-cyber-card: #0b0f19;
+
+            --oman-emerald-light: #10b981;
+            --oman-emerald: #059669;
+
+            --oman-gold-light: #f59e0b;
+            --oman-gold: #d97706;
+
+            --cyber-blue-light: #06b6d4;
+            --cyber-blue: #3b82f6;
+
+            /* Variable mapping to keep compatibility with existing classes */
+            --bg: var(--bg-cyber-dark);
+            --bg2: var(--bg-cyber-card);
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(16, 185, 129, 0.25);
+            /* Emerald border on hover */
+            --text: #f0f4ff;
+            --muted: #7a8aaa;
+
+            --blue: var(--oman-emerald);
+            --blue-light: var(--oman-emerald-light);
+            --red: var(--oman-gold);
+            --red-light: var(--oman-gold-light);
+
+            --grad: linear-gradient(120deg, var(--oman-emerald-light) 0%, var(--cyber-blue-light) 50%, var(--oman-gold-light) 100%);
+            --grad-btn: linear-gradient(135deg, var(--oman-emerald), var(--cyber-blue));
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        /* ─── CANVAS BACKGROUND ─── */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 0 5%;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(4, 8, 16, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        header.scrolled {
+            border-color: rgba(96, 165, 250, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--grad-btn);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+            letter-spacing: -1px;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .lang-btn {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 7px 18px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-right: 8px;
+        }
+
+        [dir="ltr"] .lang-btn {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+
+        .lang-btn:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 120px 5% 80px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: var(--blue-light);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-badge .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--blue-light);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            max-width: 800px;
+            animation: fadeUp 0.8s 0.1s ease both;
+        }
+
+        .hero h1 .grad-word {
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 580px;
+            margin-bottom: 44px;
+            animation: fadeUp 0.8s 0.2s ease both;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s 0.3s ease both;
+        }
+
+        .btn-primary {
+            background: var(--grad-btn);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.5);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.65);
+        }
+
+        .btn-ghost {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+            padding: 14px 4px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            animation: fadeUp 1s 0.6s ease both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--blue), transparent);
+            animation: grow-line 2s ease infinite;
+        }
+
+        @keyframes grow-line {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            51% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        /* ─── STATS ─── */
+        .stats {
+            position: relative;
+            z-index: 1;
+            padding: 0 5% 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .stat-num {
+            font-size: 2.4rem;
+            font-weight: 900;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 5%;
+        }
+
+        .section-eyebrow {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--blue-light);
+            font-weight: 600;
+        }
+
+        .about-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pillar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .pillar:hover {
+            border-color: var(--border-hover);
+            transform: translateX(-6px);
+        }
+
+        [dir="ltr"] .pillar:hover {
+            transform: translateX(6px);
+        }
+
+        .pillar-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .pillar h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .pillar p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ─── SERVICES ─── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 20px;
+            padding: 36px 30px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.07), transparent);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: 0 20px 50px -15px rgba(37, 99, 235, 0.3);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .srv-num {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--blue-light);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .srv-icon {
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .srv-tag {
+            display: inline-block;
+            margin-top: 20px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: var(--blue-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ─── WHY US ─── */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .why-card .icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .why-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: 50px 48px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            width: 100%;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-group select option {
+            background: #0a0f1c;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--grad-btn);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 24px -6px rgba(37, 99, 235, 0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -6px rgba(37, 99, 235, 0.65);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 24px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 12px;
+            color: #86efac;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: #020509;
+            border-top: 1px solid var(--border);
+            padding: 60px 5% 32px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo-text {
+            font-size: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--muted);
+            max-width: 280px;
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .footer-links h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .footer-contact p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-contact strong {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ─── MOBILE ─── */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                padding: 36px 24px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .hero {
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero h1,
+            .hero p {
+                max-width: 100%;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .stats {
+                margin: 0 auto;
+            }
+
+            [dir="ltr"] .hero {
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: none;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ─── PLAYGROUND SECTION ─── */
+        .playground-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .playground-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--blue-light);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: var(--grad-btn);
+            border-color: var(--blue);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Simulator Container */
+        .simulator-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            min-height: 450px;
+        }
+
+        @media (max-width: 900px) {
+            .simulator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sim-sidebar {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sim-sidebar h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .sim-doc-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sim-doc-item.active {
+            color: var(--text);
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .sim-tip {
+            margin-top: auto;
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .sim-tip .info-icon {
+            font-size: 1.1rem;
+        }
+
+        .sim-tip p {
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .sim-chat-area {
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .sim-chat-window {
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 300px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 8px;
+        }
+
+        .chat-msg {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .chat-msg.system {
+            align-self: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .chat-msg.user {
+            align-self: flex-end;
+            background: rgba(5, 150, 105, 0.15);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        [dir="ltr"] .chat-msg.user {
+            border-bottom-right-radius: 16px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg.assistant {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+
+        [dir="ltr"] .chat-msg.assistant {
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 4px;
+        }
+
+        .sim-status-bar {
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .status-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            border-top: 2px solid var(--cyber-blue-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #sim-status-text {
+            font-size: 0.82rem;
+            color: var(--text);
+        }
+
+        .progress-track {
+            flex-grow: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-left: 12px;
+        }
+
+        [dir="ltr"] .progress-track {
+            margin-left: 0;
+            margin-right: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyber-blue-light), var(--oman-emerald-light));
+            transition: width 0.1s ease;
+        }
+
+        .sim-quick-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .q-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 10px;
+            color: var(--text);
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.88rem;
+            text-align: right;
+            transition: all 0.2s ease;
+        }
+
+        [dir="ltr"] .q-btn {
+            text-align: left;
+        }
+
+        .q-btn:hover {
+            background: rgba(16, 185, 129, 0.05);
+            border-color: var(--blue-light);
+        }
+
+        /* Shield Dashboard */
+        .shield-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .shield-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .shield-stat-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .shield-stat-card>span {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .status-indicator-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .status-pulse-green {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse-green 1.8s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+                box-shadow: 0 0 14px #10b981;
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 0.8;
+            }
+        }
+
+        .status-green-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #10b981;
+        }
+
+        .shield-stat-card .big-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-top: 4px;
+        }
+
+        .shield-stat-card .big-num.text-green {
+            color: #10b981;
+        }
+
+        .shield-log-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .log-header>span:first-child {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .live-tag {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+            animation: blink 1.2s ease infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .log-terminal {
+            height: 180px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 8px;
+        }
+
+        .log-entry {
+            display: flex;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .log-entry .time {
+            color: var(--muted);
+        }
+
+        .log-entry .type-info {
+            color: var(--cyber-blue-light);
+            font-weight: bold;
+        }
+
+        .log-entry .type-ok {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .log-entry .type-warn {
+            color: var(--oman-gold-light);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ─── HEADER ─── -->
+    <header id="site-header">
+        <a href="#" class="logo">
+            <img src="2_modified.png" alt="Raseen Logo" style="height:60px;width:auto;object-fit:contain;">
+        </a>
+        <nav>
+            <a href="#about" data-i18n="navAbout">من نحن</a>
+            <a href="#services" data-i18n="navServices">خدماتنا</a>
+            <a href="#why" data-i18n="navWhy">لماذا رصين</a>
+            <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+            <button class="lang-btn" id="langToggle">English</button>
+        </nav>
+    </header>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="hero">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="heroBadge">متخصصون في حوكمة الذكاء الاصطناعي • سلطنة عمان</span>
+        </div>
+        <h1>
+            <span data-i18n="heroLine1">الذكاء الآمن</span><br>
+            <span class="grad-word" data-i18n="heroLine2">لمستقبل السلطنة</span>
+        </h1>
+        <p data-i18n="heroDesc">نمكّن القطاعين الحكومي والخاص من تبنّي الذكاء الاصطناعي بثقة تامة، مع ضمان الحوكمة
+            الكاملة والسيادة الوطنية على البيانات.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary" data-i18n="heroBtn">احجز استشارة مجانية ←</a>
+            <a href="#services" class="btn-ghost" data-i18n="heroLearn">استكشف خدماتنا</a>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <div class="stats" id="stats">
+        <div class="stat-card reveal">
+            <div class="stat-num" data-i18n="stat1Num">+15</div>
+            <div class="stat-label" data-i18n="stat1Label">جهة حكومية وخاصة</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="stat-num" data-i18n="stat2Num">100%</div>
+            <div class="stat-label" data-i18n="stat2Label">بيانات محلية محمية</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="stat-num" data-i18n="stat3Num">3</div>
+            <div class="stat-label" data-i18n="stat3Label">منتجات تقنية متخصصة</div>
+        </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section id="about">
+        <p class="section-eyebrow" data-i18n="aboutEyebrow">من نحن</p>
+        <h2 class="section-title" data-i18n="aboutTitle">ليس مجرد ذكاء اصطناعي —<br>بل ذكاء موثوق ومحكوم</h2>
+        <p class="section-sub" data-i18n="aboutSub">رصين شركة عُمانية ناشئة تختص ببناء وتوطين حلول الذكاء الاصطناعي
+            الآمن للمؤسسات.</p>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p data-i18n="aboutP1">في <span class="highlight">رصين</span>، نؤمن أن الذكاء الاصطناعي لا يُبنى
+                    بالسرعة، بل بالثقة. نصمم أنظمة تقنية خاضعة للمراقبة والمساءلة، تتوافق مع الأطر التنظيمية العُمانية
+                    والدولية.</p>
+                <p data-i18n="aboutP2">نعمل مع المؤسسات الحكومية والشركات الخاصة لتحويل الطموح الرقمي إلى واقع مُحكم، مع
+                    ضمان <span class="highlight">السيادة الكاملة على البيانات</span> داخل الأراضي العُمانية.</p>
+            </div>
+            <div class="about-pillars reveal">
+                <div class="pillar">
+                    <div class="pillar-icon">🛡️</div>
+                    <div>
+                        <h4 data-i18n="pillar1T">الأمن أولاً</h4>
+                        <p data-i18n="pillar1D">لا تغادر بياناتك حدود المؤسسة. خوادم محلية وحماية متعددة الطبقات.</p>
+                    </div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">⚖️</div>
+                    <div>
+                        <h4 data-i18n="pillar2T">الامتثال التنظيمي</h4>
+                        <p data-i18n="pillar2D">حلول متوافقة مع قوانين حماية البيانات وتوجيهات هيئة تقنية المعلومات.</p>
+                    </div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🧭</div>
+                    <div>
+                        <h4 data-i18n="pillar3T">شريك استراتيجي</h4>
+                        <p data-i18n="pillar3D">لسنا موردين، بل شركاء في رحلة التحول الرقمي من البداية إلى النضج.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section id="services">
+        <p class="section-eyebrow" data-i18n="srvEyebrow">المنتجات والخدمات</p>
+        <h2 class="section-title" data-i18n="servicesTitle">ما الذي نقدمه؟</h2>
+        <p class="section-sub" data-i18n="servicesSub">منتجات تقنية متخصصة وخدمات استشارية مصممة خصيصاً للبيئة
+            العُمانية.</p>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="srv-num">01</div>
+                <span class="srv-icon">🛡️</span>
+                <h3 data-i18n="srv1Title">درع رصين</h3>
+                <p data-i18n="srv1Desc">منصة متقدمة لمراقبة أنظمة الذكاء الاصطناعي في الوقت الفعلي. تتبع مسار البيانات،
+                    رصد الانحرافات، وإصدار تقارير امتثال فورية لضمان الشفافية الكاملة.</p>
+                <span class="srv-tag">Raseen Shield</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="srv-num">02</div>
+                <span class="srv-icon">📄</span>
+                <h3 data-i18n="srv2Title">مستند AI</h3>
+                <p data-i18n="srv2Desc">نظام بحث وتحليل ذكي للوثائق المؤسسية يعمل بالكامل على بنيتك التحتية المحلية
+                    (Local RAG). استخرج المعلومات من آلاف المستندات دون رفع حرف واحد لخوادم خارجية.</p>
+                <span class="srv-tag">MostanadAI</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="srv-num">03</div>
+                <span class="srv-icon">🧩</span>
+                <h3 data-i18n="srv3Title">استشارات الحوكمة</h3>
+                <p data-i18n="srv3Desc">نساعدك على بناء سياسات داخلية شاملة لاستخدام الذكاء الاصطناعي، وتصميم خارطة طريق
+                    آمنة للتبني، وتدريب فرقك على ممارسات الذكاء الاصطناعي المسؤول.</p>
+                <span class="srv-tag" data-i18n="srv3Tag">AI Governance</span>
+            </div>
+            <div class="service-card reveal">
+                <div class="srv-num">04</div>
+                <span class="srv-icon">💻</span>
+                <h3 data-i18n="srv4Title">التطوير البرمجي والمنصات الرقمية</h3>
+                <p data-i18n="srv4Desc">نبني ونطور المواقع الإلكترونية والمنصات الرقمية والأنظمة المؤسسية المتكاملة من
+                    الصفر، مع الالتزام التام بأعلى معايير الأمن السيبراني والأداء العالي لتهيئة بنيتكم البرمجية
+                    للمستقبل.</p>
+                <span class="srv-tag" data-i18n="srv4Tag">تطوير مخصص</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── LIVE INTERACTIVE PLAYGROUND ─── -->
+    <section id="playground" class="reveal">
+        <p class="section-eyebrow" data-i18n="playEyebrow">المختبر التفاعلي</p>
+        <h2 class="section-title" data-i18n="playTitle">جرب حلولنا التفاعلية مباشرة</h2>
+        <p class="section-sub" data-i18n="playSub">محاكاة حية لطريقة عمل أنظمتنا محلياً دون مغادرة بياناتك لخوادم
+            خارجية.</p>
+
+        <div class="playground-wrapper">
+            <div class="playground-tabs">
+                <button class="tab-btn active" id="tab-btn-mostanad" onclick="switchPlaygroundTab('mostanad')"
+                    data-i18n="tabMostanad">📄 محاكي مستند AI</button>
+                <button class="tab-btn" id="tab-btn-shield" onclick="switchPlaygroundTab('shield')"
+                    data-i18n="tabShield">🛡️ درع رصين Dashboard</button>
+            </div>
+
+            <!-- Tab 1: MostanadAI Simulator -->
+            <div id="tab-content-mostanad" class="tab-content active">
+                <div class="simulator-container">
+                    <div class="sim-sidebar">
+                        <h4 data-i18n="simDocList">المستندات المحلية المحملة</h4>
+                        <div class="sim-doc-item active">
+                            <span>📄</span>
+                            <span data-i18n="simDocName">سياسة_سرية_المعلومات.pdf</span>
+                        </div>
+                        <div class="sim-doc-item">
+                            <span>📄</span>
+                            <span data-i18n="simDocName2">تقرير_الأداء_المالي_2025.xlsx</span>
+                        </div>
+                        <div class="sim-tip">
+                            <span class="info-icon">ℹ️</span>
+                            <p data-i18n="simRagTip">البحث والتحليل يتم بالكامل محلياً (On-Premises) دون أي اتصال بسحابة
+                                خارجية.</p>
+                        </div>
+                    </div>
+                    <div class="sim-chat-area">
+                        <div class="sim-chat-window" id="sim-chat-window">
+                            <div class="chat-msg system">
+                                <p data-i18n="simWelcome">أهلاً بك في محاكي مستند AI. اختر أحد الأسئلة المقترحة بالأسفل
+                                    لتجربة التحليل والبحث الدلالي المحلي:</p>
+                            </div>
+                        </div>
+                        <div class="sim-status-bar" id="sim-status-bar" style="display:none;">
+                            <div class="status-spinner"></div>
+                            <span id="sim-status-text">جاري معالجة المستند...</span>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="sim-progress-fill"></div>
+                            </div>
+                        </div>
+                        <div class="sim-quick-questions" id="sim-quick-questions">
+                            <button class="q-btn" onclick="askSimQuestion(1)" data-i18n="q1">ما هي شروط الحفاظ على سرية
+                                البيانات الواردة في العقد؟</button>
+                            <button class="q-btn" onclick="askSimQuestion(2)" data-i18n="q2">هل يسمح بمشاركة البيانات مع
+                                طرف ثالث؟</button>
+                            <button class="q-btn" onclick="askSimQuestion(3)" data-i18n="q3">ما هي عقوبة مخالفة بنود
+                                الاتفاقية؟</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Raseen Shield Dashboard -->
+            <div id="tab-content-shield" class="tab-content">
+                <div class="shield-dashboard">
+                    <div class="shield-grid">
+                        <div class="shield-stat-card">
+                            <span data-i18n="dashStatus">حالة حوكمة النموذج</span>
+                            <div class="status-indicator-wrapper">
+                                <span class="status-pulse-green"></span>
+                                <span class="status-green-text" data-i18n="dashStatusVal">مستقر وآمن</span>
+                            </div>
+                        </div>
+                        <div class="shield-stat-card">
+                            <span data-i18n="dashQueries">الاستعلامات المفحوصة اليوم</span>
+                            <div class="big-num" id="dash-queries-count">24,840</div>
+                        </div>
+                        <div class="shield-stat-card">
+                            <span data-i18n="dashThreats">التهديدات المحجوبة</span>
+                            <div class="big-num text-green" id="dash-threats-count">0</div>
+                        </div>
+                    </div>
+                    <div class="shield-log-section">
+                        <div class="log-header">
+                            <span data-i18n="dashLogTitle">سجل الحوكمة المباشر (Raseen Shield Log)</span>
+                            <span class="live-tag">LIVE FEED</span>
+                        </div>
+                        <div class="log-terminal" id="log-terminal">
+                            <!-- filled by script -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── WHY RASEEN ─── -->
+    <section id="why">
+        <p class="section-eyebrow" data-i18n="whyEyebrow">لماذا رصين</p>
+        <h2 class="section-title" data-i18n="whyTitle">ما الذي يميّزنا؟</h2>
+        <p class="section-sub" data-i18n="whySub">نجمع بين الخبرة التقنية المتعمقة والفهم الحقيقي للبيئة التنظيمية
+            العُمانية.</p>
+
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <span class="icon">🇴🇲</span>
+                <h4 data-i18n="why1T">عُماني الهوية والخدمة</h4>
+                <p data-i18n="why1D">نفهم السياق المحلي، ونتحدث لغة المؤسسات العُمانية تقنياً وتنظيمياً.</p>
+            </div>
+            <div class="why-card reveal">
+                <span class="icon">🔒</span>
+                <h4 data-i18n="why2T">بيانات لا تغادر الوطن</h4>
+                <p data-i18n="why2D">نشر محلي بالكامل (On-Premise) لضمان السيادة الكاملة على بيانات مؤسستك.</p>
+            </div>
+            <div class="why-card reveal">
+                <span class="icon">⚡</span>
+                <h4 data-i18n="why3T">تطبيق سريع وعملي</h4>
+                <p data-i18n="why3D">لا نكتفي بالاستشارات، بل نبني ونطبق حلولاً حقيقية خلال أسابيع لا أشهر.</p>
+            </div>
+            <div class="why-card reveal">
+                <span class="icon">📐</span>
+                <h4 data-i18n="why4T">تصميم للامتثال</h4>
+                <p data-i18n="why4D">منتجاتنا مبنية من الأساس لتتوافق مع المتطلبات التنظيمية، ليس كإضافة لاحقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact">
+        <p class="section-eyebrow" data-i18n="ctaEyebrow">تواصل معنا</p>
+        <h2 class="section-title" data-i18n="ctaTitle">ابدأ رحلتك الرقمية الآمنة</h2>
+        <p class="section-sub" data-i18n="ctaSub">أخبرنا عن تحديات مؤسستك وسنصمم لك الحل المناسب.</p>
+
+        <div class="contact-wrapper reveal">
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-i18n="fldName">الاسم الكامل</label>
+                    <input type="text" id="f-name" placeholder="أحمد الرياضي" data-i18n-placeholder="fldNamePH">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="fldOrg">المؤسسة / الجهة</label>
+                    <input type="text" id="f-org" placeholder="وزارة التقنية" data-i18n-placeholder="fldOrgPH">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-i18n="fldEmail">البريد الإلكتروني</label>
+                    <input type="email" id="f-email" placeholder="name@example.om">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="fldService">الخدمة المطلوبة</label>
+                    <select id="f-service">
+                        <option value="" data-i18n="srvOpt0">— اختر الخدمة —</option>
+                        <option value="shield" data-i18n="srvOpt1">درع رصين</option>
+                        <option value="mostanad" data-i18n="srvOpt2">مستند AI</option>
+                        <option value="governance" data-i18n="srvOpt3">استشارات الحوكمة</option>
+                        <option value="other" data-i18n="srvOpt4">أخرى</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label data-i18n="fldMsg">رسالتك</label>
+                <textarea id="f-msg" placeholder="أخبرنا عن تحدياتك التقنية أو استفساراتك..."
+                    data-i18n-placeholder="fldMsgPH"></textarea>
+            </div>
+            <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+                <span data-i18n="submitBtn">إرسال الطلب →</span>
+            </button>
+            <div class="form-success" id="formSuccess">
+                <span data-i18n="successMsg">✅ شكراً! تلقينا رسالتك وسنتواصل معك خلال 24 ساعة.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="2_modified.png" alt="Raseen Logo" style="height:72px;width:auto;object-fit:contain;">
+                </div>
+                <p data-i18n="footerTagline">الذكاء الاصطناعي الآمن والمحكوم للمؤسسات العُمانية.</p>
+            </div>
+            <div class="footer-links">
+                <h5 data-i18n="flinkTitle">روابط سريعة</h5>
+                <a href="#about" data-i18n="navAbout">من نحن</a>
+                <a href="#services" data-i18n="navServices">خدماتنا</a>
+                <a href="#why" data-i18n="navWhy">لماذا رصين</a>
+                <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+            </div>
+            <div class="footer-contact">
+                <p>📍 <span><strong data-i18n="locLabel">المقر:</strong> <span data-i18n="locVal">سلطنة
+                            عمان</span></span></p>
+                <p>✉️ <span><strong data-i18n="emailLabel">البريد:</strong> <a href="mailto:raseenai@outlook.com"
+                            style="color:var(--blue-light);text-decoration:none;">raseenai@outlook.com</a></span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="copy">© 2026 شركة رصين لحلول الذكاء الاصطناعي. جميع الحقوق محفوظة.</p>
+            <div class="social-links">
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="X">𝕏</a>
+                <a href="mailto:info@raseen.om" title="Email">✉</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script>
+        /* ── Canvas Particle & Node System ── */
+        (function () {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+            let particles = [];
+            const particleCount = 80;
+            const connectionDist = 120;
+            let mouse = { x: null, y: null, radius: 150 };
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+                initParticles();
+            }
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * W;
+                    this.y = Math.random() * H;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.radius = Math.random() * 2 + 1;
+                    const rand = Math.random();
+                    if (rand < 0.5) {
+                        this.color = 'rgba(16, 185, 129, 0.4)'; // Emerald
+                    } else if (rand < 0.8) {
+                        this.color = 'rgba(6, 182, 212, 0.4)'; // Cyber Blue
+                    } else {
+                        this.color = 'rgba(245, 158, 11, 0.35)'; // Gold
+                    }
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > W) this.vx *= -1;
+                    if (this.y < 0 || this.y > H) this.vy *= -1;
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = this.x - mouse.x;
+                        let dy = this.y - mouse.y;
+                        let dist = Math.hypot(dx, dy);
+                        if (dist < mouse.radius) {
+                            let force = (mouse.radius - dist) / mouse.radius;
+                            let angle = Math.atan2(dy, dx);
+                            this.x += Math.cos(angle) * force * 1.5;
+                            this.y += Math.sin(angle) * force * 1.5;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, W, H);
+
+                const g1 = ctx.createRadialGradient(W * 0.15, H * 0.15, 0, W * 0.15, H * 0.15, W * 0.35);
+                g1.addColorStop(0, 'rgba(16, 185, 129, 0.05)');
+                g1.addColorStop(1, 'transparent');
+                ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+                const g2 = ctx.createRadialGradient(W * 0.85, H * 0.5, 0, W * 0.85, H * 0.5, W * 0.3);
+                g2.addColorStop(0, 'rgba(6, 182, 212, 0.04)');
+                g2.addColorStop(1, 'transparent');
+                ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let dx = particles[i].x - particles[j].x;
+                        let dy = particles[i].y - particles[j].y;
+                        let dist = Math.hypot(dx, dy);
+                        if (dist < connectionDist) {
+                            let opacity = (1 - (dist / connectionDist)) * 0.12;
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = particles[i].x - mouse.x;
+                        let dy = particles[i].y - mouse.y;
+                        let dist = Math.hypot(dx, dy);
+                        if (dist < mouse.radius) {
+                            let opacity = (1 - (dist / mouse.radius)) * 0.15;
+                            ctx.strokeStyle = `rgba(6, 182, 212, ${opacity})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+
+        /* ── Scroll Header ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        /* ── Reveal on Scroll ── */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ── Form Submit ── */
+        function handleSubmit() {
+            const name = document.getElementById('f-name').value.trim();
+            const email = document.getElementById('f-email').value.trim();
+            const org = document.getElementById('f-org').value.trim();
+            const service = document.getElementById('f-service').value;
+            const msg = document.getElementById('f-msg').value.trim();
+
+            if (!name || !email) {
+                alert(currentLang === 'ar' ? 'يرجى تعبئة الاسم والبريد الإلكتروني على الأقل.' : 'Please fill in your name and email.');
+                return;
+            }
+
+            const serviceLabel = {
+                shield: currentLang === 'ar' ? 'درع رصين' : 'Raseen Shield',
+                mostanad: currentLang === 'ar' ? 'مستند AI' : 'MostanadAI',
+                governance: currentLang === 'ar' ? 'استشارات الحوكمة' : 'Governance Consulting',
+                other: currentLang === 'ar' ? 'أخرى' : 'Other'
+            }[service] || (currentLang === 'ar' ? 'غير محدد' : 'Not specified');
+
+            const subject = currentLang === 'ar'
+                ? `طلب جديد من موقع رصين — ${name}`
+                : `New Request from Raseen Website — ${name}`;
+
+            const body = currentLang === 'ar'
+                ? `مرحباً،
+
+وصل طلب جديد من موقع رصين:
+
+👤 الاسم: ${name}
+🏢 الجهة: ${org || 'غير محدد'}
+📧 البريد الإلكتروني: ${email}
+🔧 الخدمة المطلوبة: ${serviceLabel}
+
+💬 الرسالة:
+${msg || '—'}
+
+---
+تم الإرسال من موقع raseen.om`
+                : `Hello,
+
+A new request from the Raseen website:
+
+👤 Name: ${name}
+🏢 Organization: ${org || 'N/A'}
+📧 Email: ${email}
+🔧 Service: ${serviceLabel}
+
+💬 Message:
+${msg || '—'}
+
+---
+Sent from raseen.om`;
+
+            window.location.href = 'mailto:raseenai@outlook.com'
+                + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+
+            document.getElementById('formSuccess').style.display = 'block';
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+        }
+
+        /* ── i18n ── */
+        const T = {
+            ar: {
+                playEyebrow: "المختبر التفاعلي",
+                playTitle: "جرب حلولنا التفاعلية مباشرة",
+                playSub: "محاكاة حية لطريقة عمل أنظمتنا محلياً دون مغادرة بياناتك لخوادم خارجية.",
+                tabMostanad: "📄 محاكي مستند AI",
+                tabShield: "🛡️ درع رصين Dashboard",
+                simDocList: "المستندات المحلية المحملة",
+                simDocName: "سياسة_سرية_المعلومات.pdf",
+                simDocName2: "تقرير_الأداء_المالي_2025.xlsx",
+                simRagTip: "البحث والتحليل يتم بالكامل محلياً (On-Premises) دون أي اتصال بسحابة خارجية.",
+                simWelcome: "أهلاً بك في محاكي مستند AI. اختر أحد الأسئلة المقترحة بالأسفل لتجربة التحرير والبحث الدلالي المحلي:",
+                q1: "ما هي شروط الحفاظ على سرية البيانات الواردة في العقد؟",
+                q2: "هل يسمح بمشاركة البيانات مع طرف ثالث؟",
+                q3: "ما هي عقوبة مخالفة بنود الاتفاقية؟",
+                dashStatus: "حالة حوكمة النموذج",
+                dashStatusVal: "مستقر وآمن",
+                dashQueries: "الاستعلامات المفحوصة اليوم",
+                dashThreats: "التهديدات المحجوبة",
+                dashLogTitle: "سجل الحوكمة المباشر (Raseen Shield Log)",
+                logoText: "رصين",
+                navAbout: "من نحن", navServices: "خدماتنا", navWhy: "لماذا رصين", navContact: "تواصل معنا",
+                heroBadge: "متخصصون في حوكمة الذكاء الاصطناعي • سلطنة عمان",
+                heroLine1: "الذكاء الآمن", heroLine2: "لمستقبل السلطنة",
+                heroDesc: "نمكّن القطاعين الحكومي والخاص من تبنّي الذكاء الاصطناعي بثقة تامة، مع ضمان الحوكمة الكاملة والسيادة الوطنية على البيانات.",
+                heroBtn: "احجز استشارة مجانية ←", heroLearn: "استكشف خدماتنا",
+                stat1Num: "+15", stat1Label: "جهة حكومية وخاصة",
+                stat2Num: "100%", stat2Label: "بيانات محلية محمية",
+                stat3Num: "3", stat3Label: "منتجات تقنية متخصصة",
+                aboutEyebrow: "من نحن",
+                aboutTitle: "ليس مجرد ذكاء اصطناعي —<br>بل ذكاء موثوق ومحكوم",
+                aboutSub: "رصين شركة عُمانية ناشئة تختص ببناء وتوطين حلول الذكاء الاصطناعي الآمن للمؤسسات.",
+                aboutP1: 'في <span class="highlight">رصين</span>، نؤمن أن الذكاء الاصطناعي لا يُبنى بالسرعة، بل بالثقة. نصمم أنظمة تقنية خاضعة للمراقبة والمساءلة، تتوافق مع الأطر التنظيمية العُمانية والدولية.',
+                aboutP2: 'نعمل مع المؤسسات الحكومية والشركات الخاصة لتحويل الطموح الرقمي إلى واقع مُحكم، مع ضمان <span class="highlight">السيادة الكاملة على البيانات</span> داخل الأراضي العُمانية.',
+                pillar1T: "الأمن أولاً", pillar1D: "لا تغادر بياناتك حدود المؤسسة. خوادم محلية وحماية متعددة الطبقات.",
+                pillar2T: "الامتثال التنظيمي", pillar2D: "حلول متوافقة مع قوانين حماية البيانات وتوجيهات هيئة تقنية المعلومات.",
+                pillar3T: "شريك استراتيجي", pillar3D: "لسنا موردين، بل شركاء في رحلة التحول الرقمي من البداية إلى النضج.",
+                srvEyebrow: "المنتجات والخدمات", servicesTitle: "ما الذي نقدمه؟",
+                servicesSub: "منتجات تقنية متخصصة وخدمات استشارية مصممة خصيصاً للبيئة العُمانية.",
+                srv1Title: "درع رصين", srv1Desc: "منصة متقدمة لمراقبة أنظمة الذكاء الاصطناعي في الوقت الفعلي. تتبع مسار البيانات، رصد الانحرافات، وإصدار تقارير امتثال فورية لضمان الشفافية الكاملة.",
+                srv2Title: "مستند AI", srv2Desc: "نظام بحث وتحليل ذكي للوثائق المؤسسية يعمل بالكامل على بنيتك التحتية المحلية (Local RAG). استخرج المعلومات من آلاف المستندات دون رفع حرف واحد لخوادم خارجية.",
+                srv3Title: "استشارات الحوكمة", srv3Desc: "نساعدك على بناء سياسات داخلية شاملة لاستخدام الذكاء الاصطناعي، وتصميم خارطة طريق آمنة للتبني، وتدريب فرقك على ممارسات الذكاء الاصطناعي المسؤول.",
+                srv3Tag: "AI Governance",
+                srv4Title: "التطوير البرمجي والمنصات الرقمية",
+                srv4Desc: "نبني ونطور المواقع الإلكترونية والمنصات الرقمية والأنظمة المؤسسية المتكاملة من الصفر، مع الالتزام التام بأعلى معايير الأمن السيبراني والأداء العالي لتهيئة بنيتكم البرمجية للمستقبل.",
+                srv4Tag: "تطوير مخصص",
+                whyEyebrow: "لماذا رصين", whyTitle: "ما الذي يميّزنا؟",
+                whySub: "نجمع بين الخبرة التقنية المتعمقة والفهم الحقيقي للبيئة التنظيمية العُمانية.",
+                why1T: "عُماني الهوية والخدمة", why1D: "نفهم السياق المحلي، ونتحدث لغة المؤسسات العُمانية تقنياً وتنظيمياً.",
+                why2T: "بيانات لا تغادر الوطن", why2D: "نشر محلي بالكامل (On-Premise) لضمان السيادة الكاملة على بيانات مؤسستك.",
+                why3T: "تطبيق سريع وعملي", why3D: "لا نكتفي بالاستشارات، بل نبني ونطبق حلولاً حقيقية خلال أسابيع لا أشهر.",
+                why4T: "تصميم للامتثال", why4D: "منتجاتنا مبنية من الأساس لتتوافق مع المتطلبات التنظيمية، ليس كإضافة لاحقة.",
+                ctaEyebrow: "تواصل معنا", ctaTitle: "ابدأ رحلتك الرقمية الآمنة",
+                ctaSub: "أخبرنا عن تحديات مؤسستك وسنصمم لك الحل المناسب.",
+                fldName: "الاسم الكامل", fldNamePH: "أحمد الرياضي",
+                fldOrg: "المؤسسة / الجهة", fldOrgPH: "وزارة التقنية",
+                fldEmail: "البريد الإلكتروني",
+                fldService: "الخدمة المطلوبة",
+                srvOpt0: "— اختر الخدمة —", srvOpt1: "درع رصين", srvOpt2: "مستند AI", srvOpt3: "استشارات الحوكمة", srvOpt4: "أخرى",
+                fldMsg: "رسالتك", fldMsgPH: "أخبرنا عن تحدياتك التقنية أو استفساراتك...",
+                submitBtn: "إرسال الطلب →",
+                successMsg: "✅ شكراً! تلقينا رسالتك وسنتواصل معك خلال 24 ساعة.",
+                footerTagline: "الذكاء الاصطناعي الآمن والمحكوم للمؤسسات العُمانية.",
+                flinkTitle: "روابط سريعة",
+                locLabel: "المقر:", locVal: "سلطنة عمان",
+                emailLabel: "البريد:",
+                copy: "© 2026 شركة رصين لحلول الذكاء الاصطناعي. جميع الحقوق محفوظة."
+            },
+            en: {
+                playEyebrow: "Interactive Playground",
+                playTitle: "Try Our Interactive Solutions",
+                playSub: "A live simulation of how our systems operate locally without data leaving your premises.",
+                tabMostanad: "📄 MostanadAI Simulator",
+                tabShield: "🛡️ Raseen Shield Dashboard",
+                simDocList: "Local Document Repository",
+                simDocName: "Data_Sovereignty_Policy.pdf",
+                simDocName2: "Financial_Report_2025.xlsx",
+                simRagTip: "All analysis and semantic search runs locally (On-Premises) without external cloud connection.",
+                simWelcome: "Welcome to MostanadAI Simulator. Select one of the suggested questions below to try local semantic search:",
+                q1: "What are the data confidentiality clauses specified in the contract?",
+                q2: "Is data sharing with third parties allowed?",
+                q3: "What is the penalty for breaching the agreement?",
+                dashStatus: "Model Governance Status",
+                dashStatusVal: "Stable & Secure",
+                dashQueries: "Queries Audited Today",
+                dashThreats: "Threats Blocked",
+                dashLogTitle: "Live Governance Audit Stream (Raseen Shield Log)",
+                logoText: "Raseen",
+                navAbout: "About", navServices: "Services", navWhy: "Why Raseen", navContact: "Contact",
+                heroBadge: "AI Governance Specialists • Sultanate of Oman",
+                heroLine1: "Secure AI for", heroLine2: "Oman's Future",
+                heroDesc: "We empower government and private sectors to adopt AI with full confidence, ensuring complete governance and national data sovereignty.",
+                heroBtn: "Book a Free Consultation →", heroLearn: "Explore Services",
+                stat1Num: "15+", stat1Label: "Public & Private Entities",
+                stat2Num: "100%", stat2Label: "Locally Protected Data",
+                stat3Num: "3", stat3Label: "Specialized Tech Products",
+                aboutEyebrow: "About Us",
+                aboutTitle: "Not just AI —<br>Trusted & Governed AI",
+                aboutSub: "Raseen is an Omani startup specializing in building and localizing secure AI solutions for enterprises.",
+                aboutP1: 'At <span class="highlight">Raseen</span>, we believe AI is built on trust, not speed. We design systems with full accountability and monitoring, aligned with Omani and international regulatory frameworks.',
+                aboutP2: 'We partner with government and private institutions to turn digital ambitions into governed reality, ensuring <span class="highlight">complete data sovereignty</span> within Omani territory.',
+                pillar1T: "Security First", pillar1D: "Your data never leaves your organization. Local servers with multi-layer protection.",
+                pillar2T: "Regulatory Compliance", pillar2D: "Solutions aligned with data protection laws and ITA directives.",
+                pillar3T: "Strategic Partner", pillar3D: "We're not vendors — we're partners throughout your entire digital transformation journey.",
+                srvEyebrow: "Products & Services", servicesTitle: "What We Offer",
+                servicesSub: "Specialized tech products and consulting services designed specifically for the Omani environment.",
+                srv1Title: "Raseen Shield", srv1Desc: "An advanced platform for real-time AI system monitoring. Track data lineage, detect anomalies, and generate instant compliance reports for complete transparency.",
+                srv2Title: "MostanadAI", srv2Desc: "An intelligent document search and analysis system running entirely on your local infrastructure (Local RAG). Extract insights from thousands of documents without a single file leaving your premises.",
+                srv3Title: "Governance Consulting", srv3Desc: "We help you build comprehensive AI usage policies, design a safe adoption roadmap, and train your teams on responsible AI practices.",
+                srv3Tag: "AI Governance",
+                srv4Title: "Software Development & Platforms",
+                srv4Desc: "We build custom websites, digital platforms, and integrated enterprise systems from scratch, fully aligned with top-tier cybersecurity standards to prepare your software infrastructure for the future.",
+                srv4Tag: "Custom Development",
+                whyEyebrow: "Why Raseen", whyTitle: "What Sets Us Apart",
+                whySub: "We combine deep technical expertise with a genuine understanding of the Omani regulatory environment.",
+                why1T: "Omani by Identity & Service", why1D: "We understand the local context and speak the language of Omani institutions, technically and regulatorily.",
+                why2T: "Data That Stays Home", why2D: "Fully on-premise deployment to guarantee complete sovereignty over your organization's data.",
+                why3T: "Fast & Practical Delivery", why3D: "We don't stop at consulting — we build and deploy real solutions in weeks, not months.",
+                why4T: "Compliance by Design", why4D: "Our products are built from the ground up to meet regulatory requirements, not bolted on as an afterthought.",
+                ctaEyebrow: "Contact Us", ctaTitle: "Start Your Secure Digital Journey",
+                ctaSub: "Tell us about your organization's challenges and we'll design the right solution.",
+                fldName: "Full Name", fldNamePH: "Ahmed Al-Riyadi",
+                fldOrg: "Organization", fldOrgPH: "Ministry of Technology",
+                fldEmail: "Email Address",
+                fldService: "Service Needed",
+                srvOpt0: "— Select a Service —", srvOpt1: "Raseen Shield", srvOpt2: "MostanadAI", srvOpt3: "Governance Consulting", srvOpt4: "Other",
+                fldMsg: "Your Message", fldMsgPH: "Tell us about your technical challenges or inquiries...",
+                submitBtn: "Send Request →",
+                successMsg: "✅ Thank you! We received your message and will contact you within 24 hours.",
+                footerTagline: "Secure and governed AI for Omani enterprises.",
+                flinkTitle: "Quick Links",
+                locLabel: "HQ:", locVal: "Sultanate of Oman",
+                emailLabel: "Email:",
+                copy: "© 2026 Raseen AI Solutions. All rights reserved."
+            }
+        };
+
+        let currentLang = 'ar';
+        const langBtn = document.getElementById('langToggle');
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.setAttribute('lang', currentLang);
+            html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            langBtn.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            applyTranslations();
+        });
+
+
+        /* ── Playground Tabs & Simulation ── */
+        function switchPlaygroundTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            if (tabId === 'mostanad') {
+                document.getElementById('tab-btn-mostanad').classList.add('active');
+                document.getElementById('tab-content-mostanad').classList.add('active');
+            } else if (tabId === 'shield') {
+                document.getElementById('tab-btn-shield').classList.add('active');
+                document.getElementById('tab-content-shield').classList.add('active');
+                startShieldLog();
+            }
+        }
+
+        const simAnswers = {
+            ar: {
+                q1: "استناداً إلى المادة (4) من مستند سرية البيانات المحمل، يجب على الطرف المتلقي اتخاذ جميع التدابير المعقولة لحماية المعلومات السرية، وتقتصر مشاركتها على الموظفين الذين يحتاجون إليها بشكل مباشر لتنفيذ العمل.",
+                q2: "وفقاً للفقرة (4-ب)، لا يسمح بمشاركة أي معلومات سرية أو بيانات مع أي طرف ثالث دون موافقة كتابية مسبقة من الطرف المالك للبيانات.",
+                q3: "تنص المادة (7) على أنه في حال إخلال أي من الطرفين بالسرية، يحق للطرف المتضرر المطالبة بالتعويض الكامل عن الأضرار المادية والمعنوية، بالإضافة إلى إمكانية اتخاذ إجراءات قانونية فورية في المحاكم العُمانية المختصة."
+            },
+            en: {
+                q1: "Based on Article (4) of the uploaded policy document, the receiving party must take all reasonable measures to protect confidential information, restricting access solely to employees who directly need it for executing the scope of work.",
+                q2: "According to paragraph (4-b), sharing any confidential information or data with a third party is strictly prohibited without prior written consent from the owning party.",
+                q3: "Article (7) specifies that in case of breach of confidentiality by either party, the affected party has the right to claim full compensation for material and moral damages, as well as pursuing immediate legal remedies under Omani courts."
+            }
+        };
+
+        const simQuestionsText = {
+            ar: {
+                q1: "ما هي شروط الحفاظ على سرية البيانات الواردة في العقد؟",
+                q2: "هل يسمح بمشاركة البيانات مع طرف ثالث؟",
+                q3: "ما هي عقوبة مخالفة بنود الاتفاقية؟"
+            },
+            en: {
+                q1: "What are the data confidentiality clauses specified in the contract?",
+                q2: "Is data sharing with third parties allowed?",
+                q3: "What is the penalty for breaching the agreement?"
+            }
+        };
+
+        function askSimQuestion(qId) {
+            const chatWindow = document.getElementById('sim-chat-window');
+            const statusBar = document.getElementById('sim-status-bar');
+            const progressFill = document.getElementById('sim-progress-fill');
+            const statusText = document.getElementById('sim-status-text');
+            const questionsContainer = document.getElementById('sim-quick-questions');
+
+            // 1. Add User message
+            const userText = simQuestionsText[currentLang]['q' + qId];
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'chat-msg user';
+            userMsgDiv.innerHTML = `<p>${userText}</p>`;
+            chatWindow.appendChild(userMsgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            // 2. Hide questions, show progress bar
+            questionsContainer.style.display = 'none';
+            statusBar.style.display = 'flex';
+            progressFill.style.width = '0%';
+
+            const steps = [
+                { p: 15, t: currentLang === 'ar' ? 'جاري قراءة المستند محلياً (OCR)...' : 'Reading document locally (OCR)...' },
+                { p: 45, t: currentLang === 'ar' ? 'جاري مطابقة الاستعلام دلالياً (Vector Search)...' : 'Performing local semantic search (Vector Search)...' },
+                { p: 80, t: currentLang === 'ar' ? 'جاري استخلاص الإجابة بأمان (Local RAG)...' : 'Extracting answer securely (Local RAG)...' },
+                { p: 100, t: currentLang === 'ar' ? 'تمت معالجة البيانات بنجاح!' : 'Data processed successfully!' }
+            ];
+
+            let stepIdx = 0;
+            function runProgress() {
+                if (stepIdx < steps.length) {
+                    const step = steps[stepIdx];
+                    statusText.textContent = step.t;
+                    progressFill.style.width = step.p + '%';
+                    stepIdx++;
+                    setTimeout(runProgress, 500);
+                } else {
+                    // Complete
+                    statusBar.style.display = 'none';
+                    questionsContainer.style.display = 'flex';
+
+                    // Add assistant response
+                    const ansText = simAnswers[currentLang]['q' + qId];
+                    const ansMsgDiv = document.createElement('div');
+                    ansMsgDiv.className = 'chat-msg assistant';
+                    ansMsgDiv.innerHTML = `<p>${ansText}</p>`;
+                    chatWindow.appendChild(ansMsgDiv);
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+                }
+            }
+            setTimeout(runProgress, 100);
+        }
+
+        // Raseen Shield Log Feed
+        let shieldLogInterval = null;
+        let queryCounter = 24840;
+
+        function startShieldLog() {
+            if (shieldLogInterval) return;
+            const logTerminal = document.getElementById('log-terminal');
+
+            // Add some initial logs
+            const initialLogs = [
+                { t: "INFO", m: "Raseen Shield v1.2 initialization complete." },
+                { t: "OK", m: "Connected to local Model API server (LLaMA-3-8B-Omani)." },
+                { t: "OK", m: "Governance policy enforcement engine status: ACTIVE." },
+                { t: "INFO", m: "Monitoring audit stream... zero vulnerabilities detected." }
+            ];
+
+            initialLogs.forEach(l => appendLogEntry(l.t, l.m));
+
+            shieldLogInterval = setInterval(() => {
+                const logsPool = [
+                    { t: "OK", m: "Model input token safety check passed." },
+                    { t: "INFO", m: "Audit weight anomaly scan completed. Result: Normal." },
+                    { t: "INFO", m: "Semantic similarity query evaluation complete (latency: 14ms)." },
+                    { t: "OK", m: "Output compliance scan check: PASS (hallucination index: 0.01)." },
+                    { t: "WARN", m: 'Prompt audit block: Potential PII detected in input. Action: Masked.' },
+                    { t: "WARN", m: 'Blocked query containing restricted corporate financial forecasts.' },
+                    { t: "OK", m: "Token classification: Governance policy parameters satisfied." }
+                ];
+
+                const randLog = logsPool[Math.floor(Math.random() * logsPool.length)];
+                appendLogEntry(randLog.t, randLog.m);
+
+                // Increment query counter
+                queryCounter += Math.floor(Math.random() * 3) + 1;
+                document.getElementById('dash-queries-count').textContent = queryCounter.toLocaleString();
+            }, 3000);
+        }
+
+        function appendLogEntry(type, message) {
+            const logTerminal = document.getElementById('log-terminal');
+            if (!logTerminal) return;
+
+            const timeStr = new Date().toLocaleTimeString();
+            const entryDiv = document.createElement('div');
+            entryDiv.className = 'log-entry';
+
+            let typeClass = 'type-info';
+            if (type === 'OK') typeClass = 'type-ok';
+            if (type === 'WARN') typeClass = 'type-warn';
+
+            entryDiv.innerHTML = `
+                <span class="time">[${timeStr}]</span>
+                <span class="${typeClass}">[${type}]</span>
+                <span class="msg">${message}</span>
+            `;
+
+            logTerminal.appendChild(entryDiv);
+            logTerminal.scrollTop = logTerminal.scrollHeight;
+
+            // Cap logs at 30 items
+            while (logTerminal.children.length > 30) {
+                logTerminal.removeChild(logTerminal.firstChild);
+            }
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (T[currentLang][k] !== undefined) el.innerHTML = T[currentLang][k];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i18n-placeholder');
+                if (T[currentLang][k]) el.setAttribute('placeholder', T[currentLang][k]);
+            });
+        }
+
+        /* ── 3D Tilt Effect ── */
+        function init3DTilt() {
+            const cards = document.querySelectorAll('.service-card, .why-card, .playground-wrapper');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const w = rect.width;
+                    const h = rect.height;
+
+                    const rotateX = ((y / h) - 0.5) * -8; // max 8 degrees tilt
+                    const rotateY = ((x / w) - 0.5) * 8;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                    card.style.transition = 'none';
+                    card.style.boxShadow = '0 20px 40px rgba(16, 185, 129, 0.15)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                    card.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+                    card.style.boxShadow = '';
+                });
+            });
+        }
+
+        /* ── Stats Count-Up ── */
+        function initStatsCountUp() {
+            const statsSection = document.querySelector('.stats');
+            if (!statsSection) return;
+
+            const targets = [
+                { selector: '[data-i18n="stat1Num"]', val: 15, fmt: v => `+${v}` },
+                { selector: '[data-i18n="stat2Num"]', val: 100, fmt: v => `${v}%` },
+                { selector: '[data-i18n="stat3Num"]', val: 3, fmt: v => `${v}` }
+            ];
+
+            let animated = false;
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+                        animateStats();
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            observer.observe(statsSection);
+
+            function animateStats() {
+                const duration = 1500;
+                const startTime = performance.now();
+
+                function update(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = progress * (2 - progress);
+
+                    targets.forEach(t => {
+                        const el = document.querySelector(t.selector);
+                        if (el) {
+                            const currentVal = Math.floor(easeProgress * t.val);
+                            el.innerHTML = t.fmt(currentVal);
+                        }
+                    });
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        applyTranslations();
+                    }
+                }
+                requestAnimationFrame(update);
+            }
+        }
+
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', () => {
+            init3DTilt();
+            initStatsCountUp();
+        });
+
+    </script>
+</body>
+
+</html>
